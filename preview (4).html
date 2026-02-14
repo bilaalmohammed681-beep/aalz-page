@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For My Aalz ❤️</title>
+
+    <style>
+
+        body {
+
+            margin: 0;
+
+            padding: 0;
+
+            font-family: 'Arial', sans-serif;
+
+            background: linear-gradient(45deg, #2b1055, #191970, #4b0082);
+
+            background-size: 400% 400%;
+
+            animation: gradientBG 10s ease infinite;
+
+            color: white;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            min-height: 100vh;
+
+            overflow: hidden;
+
+        }
+
+        /* Falling Flowers Animation */
+
+        .flower {
+
+            position: fixed;
+
+            top: -10%;
+
+            font-size: 24px;
+
+            user-select: none;
+
+            z-index: 1000;
+
+            animation: fall linear forwards;
+
+        }
+
+        @keyframes fall {
+
+            to { transform: translateY(110vh) rotate(360deg); }
+
+        }
+
+        @keyframes gradientBG {
+
+            0% { background-position: 0% 50%; }
+
+            50% { background-position: 100% 50%; }
+
+            100% { background-position: 0% 50%; }
+
+        }
+
+        .glass-card {
+
+            background: rgba(255, 255, 255, 0.1);
+
+            backdrop-filter: blur(20px);
+
+            border: 2px solid rgba(255, 255, 255, 0.2);
+
+            border-radius: 30px;
+
+            padding: 40px;
+
+            width: 85%;
+
+            max-width: 450px;
+
+            text-align: center;
+
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+
+            z-index: 10;
+
+        }
+
+        #yesBtn {
+
+            background: linear-gradient(to right, #ff7597, #ff4b2b);
+
+            border: none; color: white; padding: 15px 30px;
+
+            border-radius: 50px; font-weight: bold; cursor: pointer;
+
+            transition: transform 0.3s ease;
+
+            box-shadow: 0 5px 15px rgba(255, 117, 151, 0.4);
+
+            margin: 10px;
+
+        }
+
+        #noBtn {
+
+            background: #444; color: #bbb; border: none;
+
+            padding: 10px 20px; border-radius: 50px; cursor: pointer;
+
+            margin: 10px;
+
+        }
+
+        #teddy-box {
+
+            display: none; position: fixed; top: 50%; left: 50%;
+
+            transform: translate(-50%, -50%); z-index: 2000;
+
+            background: rgba(0,0,0,0.9); padding: 30px; border-radius: 20px;
+
+            text-align: center; border: 2px solid #ff7597;
+
+        }
+
+        @keyframes wave {
+
+            0%, 100% { transform: rotate(0deg); }
+
+            50% { transform: rotate(15deg); }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div id="teddy-box">
+
+    <div style="font-size: 80px; animation: wave 1s infinite;">🧸</div>
+
+    <h2 id="teddyMsg" style="color: #ffeb3b;">Hi Cutie!</h2>
+
+    <button id="yesBtn" onclick="closeTeddy()">Try again? ❤️</button>
+
+</div>
+
+<div class="glass-card" id="mainCard">
+
+    <div id="content">
+
+        <h1 id="questionText">Heyyy Aalz baby! I hope you get well soon... Will you smile for me?</h1>
+
+        <div class="btn-wrap">
+
+            <button id="yesBtn" onclick="handleYes()">Yes!</button>
+
+            <button id="noBtn" onclick="handleNo()">No</button>
+
+        </div>
+
+        <p id="counter" style="margin-top:20px; font-size:12px; opacity:0.6;">Question 1 of 15</p>
+
+    </div>
+
+</div>
+
+<script>
+
+    let step = 0;
+
+    let yesScale = 1;
+
+    function createFlower() {
+
+        const flower = document.createElement('div');
+
+        flower.classList.add('flower');
+
+        flower.innerHTML = '🌸';
+
+        flower.style.left = Math.random() * 100 + 'vw';
+
+        flower.style.animationDuration = Math.random() * 3 + 2 + 's';
+
+        flower.style.opacity = Math.random();
+
+        document.body.appendChild(flower);
+
+        setTimeout(() => flower.remove(), 5000);
+
+    }
+
+    setInterval(createFlower, 300);
+
+    const questions = [
+
+        "Heyyy Aalz baby! I hope you get well soon... Will you smile for me?",
+
+        "Aalz, are you feeling better now?",
+
+        "I know ur a tokoloshe... but do you know you're a cute one?",
+
+        "Heyyy boreworss, did you know I miss you?",
+
+        "Wanna go for a kajoor date? 🌴",
+
+        "Can I pamper you like a princess?",
+
+        "Will you promise to stay this cute forever?",
+
+        "Do you know I'm thinking about you right now?",
+
+        "Are you going to eat your favorites today?",
+
+        "Are you ready for some virtual hugs? 🤗",
+
+        "Do you know you're my favorite person?",
+
+        "Will you always be my bestie?",
+
+        "Is it okay if I keep annoying you with love?",
+
+        "Did you know panii is missing u alot?",
+
+        "Ready for the final message?"
+
+    ];
+
+    function handleNo() {
+
+        const teddyMsg = document.getElementById('teddyMsg');
+
+        
+
+        // Special "Egg" message for the virtual hug step (Index 9)
+
+        if (step === 9) {
+
+            teddyMsg.innerText = "OMW I am a egg 😭😂";
+
+        } else if (step === 1) { // If she says no to feeling better
+
+            showGetWell();
+
+            return;
+
+        } else {
+
+            teddyMsg.innerText = "Hi Cutie! Let's try that again...";
+
+        }
+
+        yesScale += 0.5;
+
+        document.querySelectorAll('#yesBtn').forEach(btn => {
+
+            btn.style.transform = `scale(${yesScale})`;
+
+        });
+
+        document.getElementById('mainCard').style.opacity = "0.1";
+
+        document.getElementById('teddy-box').style.display = "block";
+
+    }
+
+    function closeTeddy() {
+
+        document.getElementById('mainCard').style.opacity = "1";
+
+        document.getElementById('teddy-box').style.display = "none";
+
+    }
+
+    function handleYes() {
+
+        if (step === 1) {
+
+            showHappyHealth();
+
+        } else if (step === questions.length - 1) {
+
+            showFinal();
+
+        } else {
+
+            nextQ();
+
+        }
+
+    }
+
+    function showGetWell() {
+
+        document.getElementById('content').innerHTML = `
+
+            <h1>Get Well Soon My Aalz ❤️</h1>
+
+            <p style="font-size: 15px; line-height: 1.6;">I'm so sorry you're still not feeling 100%. Please listen to your body and rest up. I hope you get well soon and feel like your vibrant self again! May Allah make it easy for you, remove every bit of pain, and grant you a speedy recovery. You are so strong, and I'm right here with you. Sending you so much love and healing energy. Take your meds and sleep plenty! 🥺✨</p>
+
+            <button id="yesBtn" onclick="nextQ()">I will! ❤️</button>
+
+        `;
+
+    }
+
+    function showHappyHealth() {
+
+        document.getElementById('content').innerHTML = `
+
+            <h1>Yahoooo!</h1>
+
+            <p>I am so proud of you! I am so incredibly happy to hear that you are feeling better! You have no idea how much it brightens my day to know you're recovering. Keep that strength up and keep shining!</p>
+
+            <button id="yesBtn" onclick="nextQ()">Next!</button>
+
+        `;
+
+    }
+
+    function nextQ() {
+
+        step++;
+
+        yesScale = 1;
+
+        document.getElementById('content').innerHTML = `
+
+            <h1 id="questionText">${questions[step]}</h1>
+
+            <div class="btn-wrap">
+
+                <button id="yesBtn" onclick="handleYes()">Yes!</button>
+
+                <button id="noBtn" onclick="handleNo()">No</button>
+
+            </div>
+
+            <p style="margin-top:20px; font-size:12px; opacity:0.6;">Question ${step + 1} of 15</p>
+
+        `;
+
+    }
+
+    function showFinal() {
+
+        document.getElementById('mainCard').innerHTML = `
+
+            <div style="font-size: 40px;">🌸✨🌙</div>
+
+            <h1>Mashallahhh Aalz!</h1>
+
+            <p style="line-height:1.8; font-size: 15px;">I am so incredibly proud of you for coming this far, like for real! Mashallah, you have handled everything with such grace and strength. Seeing you smile makes everything better. I want you to know that you are deeply appreciated and loved more than words can express. May Allah always keep that beautiful smile on your face and bless you with health and endless happiness. You are my absolute favorite blessing, and I'm so lucky to have you!</p>
+
+            <div style="font-size: 30px;">❤️🧸👑</div>
+
+        `;
+
+    }
+
+</script>
+
+</body>
+
+</html>
+
